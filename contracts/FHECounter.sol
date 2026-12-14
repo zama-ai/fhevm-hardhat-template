@@ -10,8 +10,6 @@ import {ZamaEthereumConfig} from "@fhevm/solidity/config/ZamaConfig.sol";
 contract FHECounter is ZamaEthereumConfig {
     euint32 private _count;
 
-    /// @notice Returns the current count
-    /// @return The current encrypted count
     function getCount() external view returns (euint32) {
         return _count;
     }
