@@ -42,9 +42,13 @@ npx hardhat --network localhost counter decrypt-count <ADDRESS>
 npx hardhat --network localhost accounts
 ```
 
-## Deploy to Sepolia
+## Deploy to a public network
 
-Store your credentials in the Hardhat keystore:
+`FHECounter` inherits `ZamaMultiChainConfig`, so it can be deployed to any
+[supported FHEVM network](https://docs.zama.org/protocol/solidity-guides/confidential-smart-contracts/configure) without
+changing the contract.
+
+Sepolia is pre-configured in `hardhat.config.ts`. Store your credentials in the Hardhat keystore:
 
 ```bash
 npx hardhat keystore set SEPOLIA_RPC_URL
@@ -58,6 +62,9 @@ Deploy and verify:
 npm run deploy:sepolia
 npm run verify:sepolia -- <ADDRESS>
 ```
+
+To deploy to another supported network, add a network entry to `hardhat.config.ts` and run
+`npx hardhat ignition deploy --network <NETWORK> ignition/modules/FHECounter.ts`.
 
 > The plugin's encryption and decryption work on development networks only: in-process Hardhat, `hardhat node`, and
 > anvil.
